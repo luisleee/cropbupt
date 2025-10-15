@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>我♥️北邮</title>
+  <link rel="stylesheet" href="src/styles.css" />
+  <link rel="icon" type="image/svg+xml" href="restaurant.svg" />
+</head>
+<body>
+  <div class="container">
+    <h1>我♥️北邮</h1>
+
+    <div class="controls">
+      <div class="row">
+        <label for="bgFile">上传背景图片：</label>
+        <input id="bgFile" type="file" accept="image/*" />
+      </div>
+
+      <div class="row">
+        <label for="scaleRange">缩放：</label>
+        <input id="scaleRange" type="range" min="0.2" max="10" step="0.01" value="1" />
+        <span id="scaleValue">1.00</span>
+      </div>
+
+      <div class="row">
+        <button id="resetBtn">重置位置/缩放</button>
+        <button id="downloadBtn" disabled>下载裁剪图片</button>
+      </div>
+
+      <div class="help">
+        拖动画布可移动背景图片；滑块调整缩放。导出 PNG（透明背景，包含环形边框）。
+      </div>
+    </div>
+
+    <div class="preview-area">
+      <canvas id="previewCanvas"></canvas>
+    </div>
+  </div>
+
+  <script src="src/app.js" type="module"></script>
+</body>
+</html>
