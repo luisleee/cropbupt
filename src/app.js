@@ -264,8 +264,8 @@ function generateFinalImage() {
     offCtx.clearRect(0, 0, cw, ch);
 
     if (!transparentBGInput.checked) {
-      ctx.fillStyle = bgColorInput.value || defaultBGColor;
-      ctx.fillRect(0, 0, cw, ch);
+      offCtx.fillStyle = bgColorInput.value || defaultBGColor;
+      offCtx.fillRect(0, 0, cw, ch);
     }
 
     const dw = bgImg.width * state.scale;
