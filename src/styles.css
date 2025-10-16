@@ -71,3 +71,81 @@ footer {
   color: #666;
   font-size: 12px;
 }
+
+
+.scale-row {
+  display: flex;
+  flex-wrap: wrap;         /* 允许换行，防止溢出 */
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+/* 标签占位较小，短屏幕可收缩（不过在极窄屏会换行） */
+.scale-row > label {
+  flex: 0 0 auto;
+  min-width: 64px;
+  margin-right: 4px;
+  white-space: nowrap;
+}
+
+/* 缩放按钮固定大小，不随滑块伸缩 */
+.scale-row button {
+  flex: 0 0 40px;
+  min-width: 36px;
+  height: 36px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  line-height: 1;
+}
+
+/* 滑块占据可用空间且允许在窄屏压缩（min-width:0 必须以便 flex 项目收缩） */
+.scale-row input[type="range"] {
+  flex: 1 1 200px;
+  min-width: 0;
+  max-width: 100%;
+  margin: 0 6px;
+}
+
+/* 显示数值固定宽度，右对齐 */
+.scale-row #scaleValue {
+  flex: 0 0 52px;
+  min-width: 44px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 移动端细化：标签单独一行，滑块在下一行占尽量宽度，按钮靠近滑块不折行 */
+@media (max-width: 520px) {
+  .scale-row {
+    gap: 6px;
+  }
+  .scale-row > label {
+    flex-basis: 100%;
+    min-width: 0;
+    margin-right: 0;
+    margin-bottom: 4px;
+  }
+  /* 按钮稍小 */
+  .scale-row button {
+    flex: 0 0 34px;
+    min-width: 30px;
+    height: 34px;
+    font-size: 16px;
+  }
+  /* 使滑块优先占据剩余空间并允许收缩到很小宽度以避免溢出 */
+  .scale-row input[type="range"] {
+    order: 2;
+    flex: 1 1 100%;
+    margin: 0 6px 0 0;
+  }
+  /* 把数值放在滑块右侧并允许换行到下一行（不溢出） */
+  .scale-row #scaleValue {
+    order: 3;
+    flex: 0 0 auto;
+    min-width: 40px;
+  }
+}
